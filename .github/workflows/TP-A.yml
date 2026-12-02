@@ -14,7 +14,7 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "tests" && [ "${{ inputs.casser }}" != "tests']
+      - run: echo "tests" && [ "${{ inputs.casser }}" != "tests" ]
       - name: Rapport
         if: always()
         run: echo "rapport des tests"
