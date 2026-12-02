@@ -1,0 +1,16 @@
+name: CI
+on:
+  workflow_dispatch:
+    inputs:
+      var1:
+        required: true
+        type: string
+      var2:
+        required: true
+        type: string
+jobs:
+  Job1:
+    name: Concat
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{inputs.var1}}${{inputs.var2}}"
