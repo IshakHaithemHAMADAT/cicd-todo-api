@@ -1,4 +1,4 @@
-name: Prédire
+name: Predect
 on:
   workflow_dispatch:
     inputs:
