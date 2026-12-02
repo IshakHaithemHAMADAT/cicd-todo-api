@@ -23,4 +23,4 @@ jobs:
         DATABASE_URL: postgres://app:app@localhost:5432/todo_test
     steps:
       - uses: actions/checkout@v7
-      - run: npm ci && npm run db:migrate && npm test && npm run test:integration && npm run build
+      - run: npm ci && cp .env.example .env &&  npm run db:migrate && npm test && npm run test:integration && npm run build
