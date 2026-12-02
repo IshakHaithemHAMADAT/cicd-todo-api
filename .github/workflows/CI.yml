@@ -13,7 +13,7 @@ jobs:
           POSTGRES_PASSWORD: app
           POSTGRES_DB: todos_test
         options: >-
-          --health-cmd pg-isready
+          --health-cmd pg_isready
           --health-interval 10S
           --health-timeout 5s
           --health-retries 5
