@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-permission:
+permissions:
   content: read
 jobs:
   J1:
