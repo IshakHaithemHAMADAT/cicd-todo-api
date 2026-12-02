@@ -1,0 +1,11 @@
+name: CI3
+on:
+  push:
+    branches: [main]
+jobs:
+  Job1:
+    name: Concat
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm i
