@@ -1,0 +1,25 @@
+name: Services
+on:
+  push:
+    branches: [main]
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: todo_test
+        option: >-
+          --health-cmd pg-isready
+          --health-interval 10S
+          --health-timeout 5s
+          --health-retries 5
+        ports: -5432:5432
+      env:
+        DATABASE_URL: postgres://app:app@localhost:5432/todos
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci && npm run db:migrate && npm test && npm run test:integration && npm run build
