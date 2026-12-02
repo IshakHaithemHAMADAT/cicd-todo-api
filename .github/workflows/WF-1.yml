@@ -4,9 +4,9 @@ on:
     branches: [main]
   pull_request:
 permissions:
-  content: read
+  contents: read
 jobs:
-  J1:
+  Job1:
     name: checkout-Ls
     runs-on: ubuntu-latest
     steps:
