@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   Job1:
-    name: Concat
+    name: cache
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
