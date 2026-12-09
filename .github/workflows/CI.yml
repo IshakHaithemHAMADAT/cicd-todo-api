@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
-      - run: npm run build
+      - run: ishak haithem
       - uses: actions/upload-artifact@v7
         with:
           name: todo-api-build
