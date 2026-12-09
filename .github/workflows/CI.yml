@@ -48,3 +48,25 @@ jobs:
           name: todo-api-build
           path: dist/
           retention-days: 14
+
+  Notify-fail:
+    needs: [build]
+    if: failure()
+    steps:
+      - name: Discord notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.WEBHOOK }}
+        uses: Ilshidur/action-discord@master
+        with:
+          args: " failed "
+
+  Notify-success:
+    needs: [build]
+    if: success()
+    steps:
+      - name: Discord notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.WEBHOOK }}
+        uses: Ilshidur/action-discord@master
+        with:
+          args: " success "
