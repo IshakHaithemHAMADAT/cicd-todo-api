@@ -52,7 +52,7 @@ jobs:
   Notify-fail:
     runs-on: ubuntu-latest
     needs: [build]
-    if: needs.build.result == 'failure'
+    if: failure() && needs.build.result == 'failure'
     steps:
       - name: Discord notification
         env:
