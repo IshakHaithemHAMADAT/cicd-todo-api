@@ -27,8 +27,14 @@ jobs:
           npm ci
           npm run db:migrate
           npm test
-          npm run test:integration 
-          npm run build
+          npm run test:integration
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - needs: [integration]
+      - run: npm run build
       - uses: actions/upload-artifact@v7
         with:
           name: todo-api-build
