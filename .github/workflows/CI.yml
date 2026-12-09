@@ -4,7 +4,11 @@ on:
     branches: [main]
 jobs:
   integration:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        node: [22, 24]
+      runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:17
